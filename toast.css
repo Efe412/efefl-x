@@ -1,0 +1,93 @@
+/* Universal Toast Notification Styles for EFEFLIX */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: -400px;
+    min-width: 300px;
+    max-width: 400px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    transition: all 0.3s ease;
+    border-left: 4px solid;
+}
+
+.toast.show {
+    right: 20px;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast-content i {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.toast-content span {
+    flex: 1;
+    line-height: 1.4;
+}
+
+/* Toast Types */
+.toast-success {
+    border-left-color: #46d369;
+    background: linear-gradient(90deg, rgba(70, 211, 105, 0.15) 0%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.toast-success .toast-content i {
+    color: #46d369;
+}
+
+.toast-error {
+    border-left-color: #E50914;
+    background: linear-gradient(90deg, rgba(229, 9, 20, 0.15) 0%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.toast-error .toast-content i {
+    color: #E50914;
+}
+
+.toast-info {
+    border-left-color: #5A8DEE;
+    background: linear-gradient(90deg, rgba(90, 141, 238, 0.15) 0%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.toast-info .toast-content i {
+    color: #5A8DEE;
+}
+
+/* Animation */
+@keyframes slideInRight {
+    from {
+        right: -400px;
+        opacity: 0;
+    }
+    to {
+        right: 20px;
+        opacity: 1;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .toast {
+        min-width: 280px;
+        max-width: calc(100vw - 40px);
+        right: -350px;
+    }
+    
+    .toast.show {
+        right: 20px;
+    }
+}

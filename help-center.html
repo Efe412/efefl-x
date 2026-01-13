@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yardım Merkezi - EFEFLIX</title>
+    <link rel="stylesheet" href="css/help-center.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="help-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" style="pointer-events: none; cursor: default;">EFEFLIX</a>
+            <div class="header-right">
+                <a href="auth.html" class="btn-signin">Oturum Aç</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="help-hero">
+        <div class="hero-container">
+            <h1>Size nasıl yardımcı olabiliriz?</h1>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Sorunuzu veya konuyu arayın" id="helpSearch">
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-links">
+        <div class="container">
+            <h2>Hızlı Bağlantılar</h2>
+            <div class="links-grid">
+                <a href="#" class="link-card">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>EFEFLIX'i nasıl izlerim?</h3>
+                </a>
+                <a href="#" class="link-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Profil oluşturma ve yönetme</h3>
+                </a>
+                <a href="#" class="link-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Parolanızı sıfırlama</h3>
+                </a>
+                <a href="#" class="link-card">
+                    <i class="fas fa-download"></i>
+                    <h3>Dizi ve filmleri izleme</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Sıkça Sorulan Sorular</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>EFEFLIX nedir?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>EFEFLIX, ödüllü diziler, filmler, animeler, belgeseller ve daha fazlasını içeren geniş bir arşiv sunan bir yayın hizmetidir. İstediğiniz zaman, istediğiniz yerde, sınırsız sayıda içerik izleyebilirsiniz.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Nerede izleyebilirim?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>İstediğiniz yerde, istediğiniz zaman izleyin. EFEFLIX hesabınızla oturum açarak bilgisayarınızda veya akıllı TV'ler, akıllı telefonlar, tabletler ve oyun konsolları dahil EFEFLIX uygulamasını sunan herhangi bir cihazda anında izlemeye başlayın.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Nasıl hesap oluştururum?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>EFEFLIX'e kaydolmak çok kolay! Giriş sayfasında "Şimdi Kaydolun" butonuna tıklayın, e-posta adresinizi ve şifrenizi girin. Ardından profil oluşturarak hemen içerik izlemeye başlayabilirsiniz.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>EFEFLIX'te ne izleyebilirim?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>EFEFLIX; uzun metrajlı filmler, belgeseller, diziler, anime, ödüllü EFEFLIX orijinal yapımları ve daha fazlası içeren kapsamlı bir kütüphaneye sahiptir. Korku, Aksiyon, Komedi ve Animasyon kategorilerinde geniş bir içerik yelpazesi bulabilirsiniz.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>EFEFLIX çocuklar için uygun mu?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>EFEFLIX çocuk deneyimi, üyeliğinize dahildir. Ebeveynler kontrol sahibi olurken çocuklar aile dostu dizileri ve filmleri kendi alanlarında izleyebilir. Çocuk profillerinde ebeveyn kontrolleri ve içerik engelleme özelliği bulunur.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Profil nasıl oluşturabilirim?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Her hesapta en fazla 5 profil oluşturabilirsiniz. Profil seçim ekranında "Profil Ekle" butonuna tıklayın, isim girin ve 6 özel avatar arasından birini seçin. Çocuk profili oluşturmak için "Çocuk mu?" kutucuğunu işaretleyin.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Ebeveyn kontrolü nasıl ayarlanır?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Hesap sayfanızdan Ebeveyn Kontrolü bölümüne gidin. Buradan yaş kısıtlaması (7+, 13+, 16+, 18+) seçebilir, 4 haneli PIN kodu belirleyebilir ve otomatik oynatma ayarlarını yapılandırabilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-support">
+        <div class="container">
+            <h2>Hâlâ yardıma mı ihtiyacınız var?</h2>
+            <p>Destek ekibimizle iletişime geçin</p>
+            <div class="contact-options">
+                <button class="contact-btn" onclick="alert('Canlı destek yakında!')">
+                    <i class="fas fa-comments"></i>
+                    Canlı Sohbet Başlat
+                </button>
+                <button class="contact-btn" onclick="alert('Telefon desteği yakında!')">
+                    <i class="fas fa-phone"></i>
+                    Bizi Arayın
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="help-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/54efe.alemdar/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2026 EFEFLIX Türkiye</p>
+        </div>
+    </footer>
+
+    <script src="js/help-center.js"></script>
+</body>
+</html>

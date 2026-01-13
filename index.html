@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFEFLIX - Film ve Diziler</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="logo" style="pointer-events: none; cursor: default;">EFEFLIX</a>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Ana Sayfa</a></li>
+                    <li><a href="#korku">Korku</a></li>
+                    <li><a href="#aksiyon">Aksiyon</a></li>
+                    <li><a href="#komedi">Komedi</a></li>
+                    <li><a href="#animasyon">Animasyon</a></li>
+                    <li><a href="#drama">Drama</a></li>
+                    <li><a href="#mylist">Listem</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <i class="fas fa-search" id="searchIcon"></i>
+                    <input type="text" placeholder="Film ara... (örn: 'J' yazın)" id="searchInput" class="search-input">
+                </div>
+                <div class="notification-icon-wrapper">
+                    <i class="fas fa-bell" id="notificationIcon"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <img src="https://www.genspark.ai/api/files/s/4WLZQcig" alt="Profil" class="profile-avatar" id="currentProfileAvatar">
+                    <i class="fas fa-caret-down"></i>
+                    <div class="dropdown-content" id="profileDropdown">
+                        <div id="profilesList">
+                            <!-- Profiles will be loaded here -->
+                        </div>
+                        <hr>
+                        <a href="profile-select.html"><i class="fas fa-edit"></i> Profilleri Yönet</a>
+                        <a href="account.html"><i class="fas fa-user"></i> Hesap</a>
+                        <a href="help-center.html"><i class="fas fa-question-circle"></i> Yardım Merkezi</a>
+                        <hr>
+                        <a href="#" class="signout" onclick="handleSignOut()"><i class="fas fa-sign-out-alt"></i> EFEFLIX oturumunu kapat</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notifications Dropdown -->
+    <div class="notifications-dropdown" id="notificationsDropdown">
+        <h3>Bildirimler</h3>
+        <div class="notification-item">
+            <img src="https://picsum.photos/100/150?random=1" alt="">
+            <div>
+                <h4>Yeni İçerik Eklendi</h4>
+                <p>100+ yeni film eklendi! Hemen keşfedin.</p>
+                <span>Az önce</span>
+            </div>
+        </div>
+        <div class="notification-item">
+            <img src="https://picsum.photos/100/150?random=2" alt="">
+            <div>
+                <h4>Size Özel Öneri</h4>
+                <p>İzleme geçmişinize göre yeni filmler!</p>
+                <span>1 saat önce</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://picsum.photos/1920/1080?random=100" alt="Hero">
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Scream 7</h1>
+            <div class="hero-info">
+                <span class="match">95% Eşleşme</span>
+                <span class="year">2026</span>
+                <span class="rating">18+</span>
+                <span class="duration">1 sa 52 dk</span>
+            </div>
+            <p class="hero-description">
+                Yeni bir Ghostface katili ortaya çıktığında, Sidney Prescott ve ekibi tekrar harekete geçer. 
+                Korku türünün efsane serisi yeni nesille buluşuyor. Neve Campbell, Courteney Cox başrollerde.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-play" onclick="playContent('Scream 7')">
+                    <i class="fas fa-play"></i> Oynat
+                </button>
+                <button class="btn btn-info" onclick="openModal(1)">
+                    <i class="fas fa-info-circle"></i> Daha Fazla Bilgi
+                </button>
+            </div>
+        </div>
+        <div class="hero-fade"></div>
+    </section>
+
+    <!-- Content Rows -->
+    <div class="content-wrapper">
+        <!-- Korku -->
+        <section class="content-row" id="korku">
+            <h2>Korku</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="korkuRow"></div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Aksiyon -->
+        <section class="content-row" id="aksiyon">
+            <h2>Aksiyon</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="aksiyonRow"></div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Komedi -->
+        <section class="content-row" id="komedi">
+            <h2>Komedi</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="komediRow"></div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Animasyon -->
+        <section class="content-row" id="animasyon">
+            <h2>Animasyon</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="animasyonRow"></div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Drama -->
+        <section class="content-row" id="drama">
+            <h2>Drama</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="dramaRow"></div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Listem -->
+        <section class="content-row" id="mylist">
+            <h2>Listem</h2>
+            <div class="row-container">
+                <button class="row-nav left" onclick="scrollRow(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                <div class="row-content" id="myListRow">
+                    <div class="empty-list">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Listeniz boş. İçerik eklemek için <i class="fas fa-plus"></i> butonuna tıklayın.</p>
+                    </div>
+                </div>
+                <button class="row-nav right" onclick="scrollRow(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-hero">
+                <img id="modalImage" src="" alt="">
+                <div class="modal-hero-content">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-buttons">
+                        <button class="btn btn-play" onclick="playContentFromModal()">
+                            <i class="fas fa-play"></i> Oynat
+                        </button>
+                        <button class="btn-icon" id="addToListBtn" onclick="addToListFromModal()" title="Listeme Ekle">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="btn-icon" id="likeBtn" onclick="likeContentFromModal()" title="Beğen">
+                            <i class="fas fa-thumbs-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-left">
+                    <div class="modal-meta">
+                        <span class="match" id="modalMatch">95% Eşleşme</span>
+                        <span id="modalYear">2024</span>
+                        <span class="rating" id="modalRating">16+</span>
+                        <span id="modalDuration">2 sa 30 dk</span>
+                    </div>
+                    <p id="modalDescription"></p>
+                </div>
+                <div class="modal-right">
+                    <p><strong>Oyuncular:</strong> <span id="modalCast">Yükleniyor...</span></p>
+                    <p><strong>Türler:</strong> <span id="modalGenres">Yükleniyor...</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="playerModal" class="modal player-modal">
+        <div class="player-content">
+            <span class="close" onclick="closePlayer()">&times;</span>
+            <video controls id="videoPlayer">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Tarayıcınız video etiketini desteklemiyor.
+            </video>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://www.instagram.com/54efe.alemdar/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2026 EFEFLIX Türkiye</p>
+        </div>
+    </footer>
+
+    <script src="js/toast.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

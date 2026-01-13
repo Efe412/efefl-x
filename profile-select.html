@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFEFLIX - Kim İzliyor?</title>
+    <link rel="stylesheet" href="css/profile-select.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="profile-wrapper">
+        <header class="profile-header">
+            <a href="#" class="logo" style="pointer-events: none; cursor: default;">EFEFLIX</a>
+        </header>
+
+        <div class="profile-container">
+            <h1>Kim izliyor?</h1>
+            <div class="profiles-grid" id="profilesGrid">
+                <!-- Profiles will be loaded here -->
+            </div>
+            <button class="btn-manage" onclick="toggleManageMode()" id="manageBtn">
+                Profilleri Yönet
+            </button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <h2 id="modalTitle">Profil Ekle</h2>
+            <hr>
+            <form onsubmit="saveProfile(event)">
+                <div class="form-section">
+                    <div class="avatar-preview">
+                        <img id="selectedAvatarPreview" src="https://www.genspark.ai/api/files/s/4WLZQcig" alt="Avatar">
+                    </div>
+                    <div class="form-inputs">
+                        <input type="hidden" id="editProfileId">
+                        <input type="hidden" id="selectedAvatar" value="https://www.genspark.ai/api/files/s/4WLZQcig">
+                        
+                        <div class="input-group">
+                            <input type="text" id="profileName" placeholder=" " required maxlength="20">
+                            <label>İsim</label>
+                        </div>
+                        
+                        <div class="avatar-selector">
+                            <h3>Avatar Seç</h3>
+                            <div class="avatar-grid">
+                                <img src="https://www.genspark.ai/api/files/s/4WLZQcig" onclick="selectAvatar(this)" class="active" alt="Kırmızı Avatar">
+                                <img src="https://www.genspark.ai/api/files/s/KbaoxCCV" onclick="selectAvatar(this)" alt="Mor Avatar">
+                                <img src="https://www.genspark.ai/api/files/s/mhOVML0J" onclick="selectAvatar(this)" alt="Pembe Avatar">
+                                <img src="https://www.genspark.ai/api/files/s/MX2pXNzP" onclick="selectAvatar(this)" alt="Mavi Avatar">
+                                <img src="https://www.genspark.ai/api/files/s/Xy7M2kBy" onclick="selectAvatar(this)" alt="Sarı Avatar">
+                                <img src="https://www.genspark.ai/api/files/s/krx6GwbC" onclick="selectAvatar(this)" alt="Turkuaz Avatar">
+                            </div>
+                        </div>
+                        
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="isKidsProfile">
+                            <span>Çocuk mu?</span>
+                        </label>
+                    </div>
+                </div>
+                <hr>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Kaydet</button>
+                    <button type="button" class="btn-cancel" onclick="closeProfileModal()">İptal</button>
+                    <button type="button" class="btn-delete" id="deleteBtn" onclick="deleteProfile()" style="display: none;">
+                        Profili Sil
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/profile-select.js"></script>
+</body>
+</html>

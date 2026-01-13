@@ -1,0 +1,850 @@
+/* EFEFLIX Main Page Styles - Netflix 2025 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #141414;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    z-index: 1000;
+    transition: background 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: #141414;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #E50914;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    cursor: default;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #fff;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Search Container - Netflix Style */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#searchIcon {
+    font-size: 20px;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.search-input {
+    position: absolute;
+    right: 0;
+    width: 0;
+    padding: 8px 40px 8px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #fff;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.search-input.active {
+    width: 250px;
+    opacity: 1;
+}
+
+/* Notification Icon */
+.notification-icon-wrapper {
+    position: relative;
+}
+
+#notificationIcon {
+    font-size: 20px;
+    color: #fff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#notificationIcon:hover {
+    color: #E50914;
+}
+
+/* Notifications Dropdown */
+.notifications-dropdown {
+    position: fixed;
+    top: 70px;
+    right: 60px;
+    width: 400px;
+    max-height: 500px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid #333;
+    border-radius: 4px;
+    display: none;
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.notifications-dropdown.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.notifications-dropdown h3 {
+    padding: 20px;
+    border-bottom: 1px solid #333;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.notification-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s ease;
+}
+
+.notification-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-item img {
+    width: 60px;
+    height: 90px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.notification-item h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.notification-item p {
+    font-size: 13px;
+    color: #b3b3b3;
+    margin-bottom: 4px;
+}
+
+.notification-item span {
+    font-size: 12px;
+    color: #808080;
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.profile-dropdown i {
+    transition: transform 0.3s ease;
+}
+
+.profile-dropdown:hover i {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Content with 500ms delay */
+.dropdown-content {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    min-width: 200px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid #333;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease 0s;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.profile-dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 500ms;
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.dropdown-content a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-content hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 8px 0;
+}
+
+.dropdown-content .signout {
+    color: #E50914;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.hero-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 40px;
+    max-width: 600px;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.hero-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.match {
+    color: #46d369;
+    font-weight: 700;
+}
+
+.rating {
+    border: 1px solid #808080;
+    padding: 2px 8px;
+    border-radius: 2px;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: #e5e5e5;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-play {
+    background: #fff;
+    color: #000;
+}
+
+.btn-play:hover {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.btn-info {
+    background: rgba(109, 109, 110, 0.7);
+    color: #fff;
+}
+
+.btn-info:hover {
+    background: rgba(109, 109, 110, 0.4);
+}
+
+.hero-fade {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, #141414);
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    padding: 0 40px 40px;
+}
+
+/* Content Row */
+.content-row {
+    margin-bottom: 40px;
+}
+
+.content-row h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #e5e5e5;
+}
+
+.row-container {
+    position: relative;
+}
+
+.row-content {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 8px 0;
+}
+
+.row-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Film Cards - Netflix Horizontal 16:9 Layout */
+.content-card {
+    flex: 0 0 320px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: #2a2a2a;
+}
+
+.content-card:hover {
+    transform: scale(1.5);
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.content-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 16 / 9;
+}
+
+.content-overlay {
+    position: absolute;
+    bottom: -120px;
+    left: 0;
+    right: 0;
+    background: #181818;
+    padding: 16px;
+    transition: bottom 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.content-card:hover .content-overlay {
+    bottom: 0;
+}
+
+.content-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.content-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    color: #d2d2d2;
+}
+
+.content-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(42, 42, 42, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.btn-icon:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.15);
+}
+
+/* Add to List Animation - Check Icon */
+.btn-icon.added {
+    border-color: #46d369;
+    background: rgba(70, 211, 105, 0.2);
+}
+
+.btn-icon.added i {
+    color: #46d369;
+}
+
+@keyframes checkPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+.btn-icon.added {
+    animation: checkPulse 0.5s ease;
+}
+
+/* Like Animation - Red Heart */
+.btn-icon.liked {
+    border-color: #E50914;
+    background: rgba(229, 9, 20, 0.2);
+}
+
+.btn-icon.liked i {
+    color: #E50914;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    20%, 60% { transform: scale(1.25); }
+    40%, 80% { transform: scale(1.1); }
+}
+
+.btn-icon.liked {
+    animation: heartbeat 0.6s ease;
+}
+
+/* Row Navigation */
+.row-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 180px;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: #fff;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.row-container:hover .row-nav {
+    opacity: 1;
+}
+
+.row-nav:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.row-nav.left {
+    left: 0;
+}
+
+.row-nav.right {
+    right: 0;
+}
+
+/* Empty List */
+.empty-list {
+    width: 100%;
+    padding: 60px 40px;
+    text-align: center;
+    color: #808080;
+}
+
+.empty-list i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-list p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #181818;
+    border-radius: 8px;
+    max-width: 850px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 32px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    transition: transform 0.2s ease;
+}
+
+.close:hover {
+    transform: scale(1.1);
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.modal-hero {
+    position: relative;
+    height: 450px;
+}
+
+.modal-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-hero-content {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+}
+
+.modal-hero-content h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-info {
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+}
+
+.modal-left {
+    flex: 2;
+}
+
+.modal-right {
+    flex: 1;
+    font-size: 14px;
+    color: #b3b3b3;
+}
+
+.modal-right p {
+    margin-bottom: 16px;
+}
+
+.modal-right strong {
+    color: #808080;
+}
+
+.modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+#modalDescription {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e5e5e5;
+}
+
+/* Video Player Modal */
+.player-modal {
+    background: #000;
+}
+
+.player-content {
+    position: relative;
+    width: 90vw;
+    max-width: 1200px;
+}
+
+.player-content video {
+    width: 100%;
+    height: auto;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 40px 60px;
+    background: #141414;
+    border-top: 1px solid #333;
+    margin-top: 60px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.social-links a {
+    color: #808080;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #E50914;
+}
+
+.copyright {
+    color: #808080;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .content-card {
+        flex: 0 0 280px;
+    }
+    
+    .content-card img {
+        height: 158px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    
+    .logo {
+        font-size: 28px;
+    }
+    
+    .nav-menu {
+        display: none;
+    }
+    
+    .search-input.active {
+        width: 200px;
+    }
+    
+    .hero {
+        height: 60vh;
+    }
+    
+    .hero-content {
+        padding: 0 20px;
+    }
+    
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .content-wrapper {
+        padding: 0 20px 20px;
+    }
+    
+    .content-card {
+        flex: 0 0 220px;
+    }
+    
+    .content-card img {
+        height: 124px;
+    }
+    
+    .content-card:hover {
+        transform: scale(1.2);
+    }
+    
+    .modal-info {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .footer {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-card {
+        flex: 0 0 180px;
+    }
+    
+    .content-card img {
+        height: 101px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
